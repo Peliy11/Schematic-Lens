@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.schematicfilter.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ChunkRendererSchematicVboMixin", "BlockModelRendererSchematicMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

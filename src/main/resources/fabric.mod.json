@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "schematic_block_filter",
+  "version": "${version}",
+  "name": "Schematic Lens",
+  "description": "Filter Litematica schematic blocks by the main-hand block or a chosen list.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.schematicfilter.SchematicBlockFilter"]
+  },
+  "mixins": ["schematic_block_filter.mixins.json"],
+  "depends": {
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabricloader": ">=0.18.4",
+    "fabric-api": ">=0.141.6",
+    "litematica": "0.26.16",
+    "malilib": "0.27.20"
+  }
+}
