@@ -63,8 +63,8 @@ final class PlacementScan {
         int radius = client.options.getEffectiveRenderDistance() + 2;
         var preview = SchematicWorldHandler.getSchematicWorld();
         int unknown = 0;
-        for (int x = camera.x - radius; x <= camera.x + radius; x++) {
-            for (int z = camera.z - radius; z <= camera.z + radius; z++) {
+        for (int x = camera.x() - radius; x <= camera.x() + radius; x++) {
+            for (int z = camera.z() - radius; z <= camera.z() + radius; z++) {
                 List<BoundingBox> overlap = new ArrayList<>();
                 int x0 = x << 4, z0 = z << 4;
                 for (BoundingBox box : boxes) {
@@ -135,7 +135,7 @@ final class PlacementScan {
             count(loose, stack);
             if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ShulkerBoxBlock) {
                 var contents = stack.get(DataComponents.CONTAINER);
-                if (contents != null) for (ItemStack itemStack : contents.nonEmptyItems()) count(boxed, itemStack);
+                if (contents != null) for (var template : contents.nonEmptyItems()) count(boxed, template.create());
             }
         }
     }

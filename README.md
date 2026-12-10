@@ -1,10 +1,10 @@
 # Schematic Lens
 
-Schematic Lens is a client-side Fabric addon for Litematica on Minecraft 1.21.11. It shows materials, inventory counts, and chunk progress for a selected schematic placement.
+Schematic Lens is a client-side Fabric addon for Litematica on Minecraft 26.1.1. It shows materials, inventory counts, and chunk progress for a selected schematic placement.
 
 ## Install
 
-Download [Schematic Lens 1.2.0](downloads/schematic-lens-1.2.0.jar?raw=true). Place the JAR in your Fabric profile with Fabric API 0.141.6+1.21.11, Litematica 0.26.16, and MaLiLib 0.27.20. Replace older JARs named Schematic Block Filter. The addon uses Java 21.
+Download the JAR from the matching GitHub release. Place the JAR in your Fabric profile with Fabric API 0.145.4+26.1.1, Litematica 0.27.15, and MaLiLib 0.28.13. Replace older JARs named Schematic Block Filter. The addon uses Java 25.
 
 ## Controls
 
@@ -18,6 +18,6 @@ Download [Schematic Lens 1.2.0](downloads/schematic-lens-1.2.0.jar?raw=true). Pl
 
 ## Build
 
-Run `gradlew.bat build` on Windows or `./gradlew build` on Linux or macOS with a Java 21 JDK. The JAR is created in `build/libs`.
+Run `gradlew.bat build` on Windows or `./gradlew build` on Linux or macOS with a Java 25 JDK. The JAR is created in `build/libs`.
 
 The source project downloads its dependencies from Fabric Maven and Modrinth Maven. It contains the standalone viewer.
