@@ -17,7 +17,7 @@ import net.minecraft.world.phys.HitResult;
 import org.lwjgl.glfw.GLFW;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 
@@ -59,7 +59,7 @@ public final class SchematicBlockFilter implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("schematic_block_filter", "lens"));
+        String category = "key.category.schematic_block_filter.lens";
         openPanel = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.schematic_block_filter.panel",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, category));
         quickFilter = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.schematic_block_filter.quick",
@@ -153,7 +153,7 @@ public final class SchematicBlockFilter implements ClientModInitializer {
     private int setChosen(FabricClientCommandSource source, String input) {
         Set<Block> parsed = new LinkedHashSet<>();
         for (String token : input.strip().split("[,\\s]+", -1)) {
-            Identifier id = Identifier.tryParse(token);
+            ResourceLocation id = ResourceLocation.tryParse(token);
             if (id == null || !BuiltInRegistries.BLOCK.containsKey(id)) {
                 source.sendError(Component.literal("Unknown block: " + token));
                 return 0;
