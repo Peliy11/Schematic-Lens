@@ -1,7 +1,7 @@
 package dev.schematicfilter;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 
@@ -29,6 +29,11 @@ final class LensScreen extends GuiBase {
         super.initGui();
         int w = Math.min(width - 18, 450);
         int x = (width - w) / 2;
+        String subtitle = scan.placementName == null ? "Select a Litematica placement first."
+            : scan.placementName + " | " + (scan.done() ? scan.sections.size() + " loaded chunks checked"
+                : "Scanning " + scan.sectionsToScan + " loaded chunks");
+        addLabel(x, 29, w, 11, 0xffb9c8dc, subtitle);
+        addLabel(x, 68, w, 11, 0xffb9c8dc, sections ? "Click a chunk to focus it." : "Click a material to filter.");
         int tab = (w - 12) / 4;
         button(x, 44, tab, "Materials", () -> { sections = false; page = 0; initGui(); });
         button(x + tab + 4, 44, tab, "Sections", () -> { sections = true; page = 0; initGui(); });
@@ -96,16 +101,4 @@ final class LensScreen extends GuiBase {
     @Override
     public boolean isPauseScreen() { return false; }
 
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
-
-        String subtitle = scan.placementName == null ? "Select a Litematica placement first."
-            : scan.placementName + "  |  " + (scan.done()
-                ? scan.sections.size() + " loaded chunks checked, " + scan.unavailable + " unavailable nearby"
-                : "Scanning " + scan.sectionsToScan + " loaded chunks...");
-        graphics.drawCenteredString(font, subtitle, width / 2, 29, 0xffb9c8dc);
-        graphics.drawCenteredString(font, sections ? "Click a chunk to show just that section." :
-            "Click a material to filter the schematic.", width / 2, 68, 0xffb9c8dc);
-    }
 }

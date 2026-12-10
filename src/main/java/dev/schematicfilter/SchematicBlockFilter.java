@@ -8,13 +8,13 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import fi.dy.masa.litematica.world.SchematicWorldHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
-import org.lwjgl.glfw.GLFW;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,8 +27,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 public final class SchematicBlockFilter implements ClientModInitializer {
     private enum Mode { HELD, CHOSEN, INVENTORY }
@@ -60,13 +60,13 @@ public final class SchematicBlockFilter implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("schematic_block_filter", "lens"));
-        openPanel = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.schematic_block_filter.panel",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, category));
-        quickFilter = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.schematic_block_filter.quick",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, category));
+        openPanel = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.schematic_block_filter.panel",
+            InputConstants.KEY_K, category));
+        quickFilter = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.schematic_block_filter.quick",
+            InputConstants.KEY_J, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openPanel.consumeClick()) if (client.player != null) client.setScreen(new LensScreen(this, client));
-            while (quickFilter.consumeClick()) if (client.player != null && client.screen == null) quickPick(client);
+            while (openPanel.consumeClick()) if (client.player != null) client.gui.setScreen(new LensScreen(this, client));
+            while (quickFilter.consumeClick()) if (client.player != null && client.gui.screen() == null) quickPick(client);
             refresh(client);
         });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {
@@ -132,7 +132,7 @@ public final class SchematicBlockFilter implements ClientModInitializer {
     private void quickPick(Minecraft client) {
         if (isFiltering()) {
             clear(client);
-            client.player.displayClientMessage(Component.literal("Schematic Lens: full view"), true);
+            client.player.sendSystemMessage(Component.literal("Schematic Lens: full view"));
             return;
         }
         var preview = SchematicWorldHandler.getSchematicWorld();
@@ -142,12 +142,12 @@ public final class SchematicBlockFilter implements ClientModInitializer {
         var hit = preview.clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(24)),
             ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
         if (hit.getType() != HitResult.Type.BLOCK) {
-            player.displayClientMessage(Component.literal("Look at a schematic block first."), true);
+            player.sendSystemMessage(Component.literal("Look at a schematic block first."));
             return;
         }
         var block = preview.getBlockState(hit.getBlockPos()).getBlock();
         focusBlock(client, block);
-        player.displayClientMessage(Component.literal("Schematic Lens: ").append(block.getName()), true);
+        player.sendSystemMessage(Component.literal("Schematic Lens: ").append(block.getName()));
     }
 
     private int setChosen(FabricClientCommandSource source, String input) {
