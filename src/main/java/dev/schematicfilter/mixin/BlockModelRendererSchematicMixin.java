@@ -18,9 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class BlockModelRendererSchematicMixin {
     @Inject(method = "shouldRenderModelSide", at = @At("HEAD"),
         cancellable = true, require = 1)
-    private static void schematicFilter$showFaceNextToHiddenBlock(
+    private void schematicFilter$showFaceNextToHiddenBlock(
         BlockAndTintGetter world, BlockState state, BlockPos pos, Direction side,
-        boolean cull, BlockPos neighborPos, CallbackInfoReturnable<Boolean> cir
+        BlockPos neighborPos, CallbackInfoReturnable<Boolean> cir
     ) {
         if (SchematicBlockFilter.isFiltering() && !SchematicBlockFilter.visible(neighborPos, world.getBlockState(neighborPos).getBlock())) {
             cir.setReturnValue(true);
