@@ -86,6 +86,11 @@ final class PlacementScan {
         sectionsToScan = tasks.size();
     }
 
+    boolean matches(Minecraft client) {
+        return client.level == level
+            && placement == DataManager.getSchematicPlacementManager().getSelectedSchematicPlacement();
+    }
+
     boolean done() { return tasks.isEmpty() && task == null; }
 
     void tick() {

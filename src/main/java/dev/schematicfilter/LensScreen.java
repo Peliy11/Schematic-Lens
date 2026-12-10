@@ -21,7 +21,7 @@ final class LensScreen extends GuiBase {
     LensScreen(SchematicBlockFilter filter, Minecraft client) {
         setTitle("Schematic Lens");
         this.filter = filter;
-        scan = new PlacementScan(client);
+        scan = filter.scan(client, false);
     }
 
     @Override
@@ -32,17 +32,18 @@ final class LensScreen extends GuiBase {
         int tab = (w - 12) / 4;
         button(x, 44, tab, "Materials", () -> { sections = false; page = 0; initGui(); });
         button(x + tab + 4, 44, tab, "Sections", () -> { sections = true; page = 0; initGui(); });
-        button(x + (tab + 4) * 2, 44, tab, "Rescan", () -> { scan = new PlacementScan(minecraft); page = 0; initGui(); });
+        button(x + (tab + 4) * 2, 44, tab, "Rescan", () -> { scan = filter.scan(mc, true); page = 0; initGui(); });
         button(x + (tab + 4) * 3, 44, tab, filter.isInventoryMode() ? "Inventory: On" : "Inventory: Off", () -> {
             filter.inventoryMode(mc);
             initGui();
         });
-        int rows = Math.max(1, (height - 118) / 22);
+        button(x, 68, w, filter.selectedMaterialLabel(), () -> GuiBase.openGui(new MaterialPicker(filter, scan, this)));
+        int rows = Math.max(1, (height - 142) / 22);
         var choices = scan.done() ? choices() : List.<Row>of();
         page = Math.clamp(page, 0, Math.max(0, (choices.size() - 1) / rows));
         for (int i = 0; i < rows && i + page * rows < choices.size(); i++) {
             var row = choices.get(i + page * rows);
-            button(x, 80 + i * 22, w, row.label(), row.action());
+            button(x, 104 + i * 22, w, row.label(), row.action());
         }
         int bottom = height - 28;
         int nav = (w - 12) / 4;
@@ -106,6 +107,6 @@ final class LensScreen extends GuiBase {
                 : "Scanning " + scan.sectionsToScan + " loaded chunks...");
         graphics.drawCenteredString(font, subtitle, width / 2, 29, 0xffb9c8dc);
         graphics.drawCenteredString(font, sections ? "Click a chunk to show just that section." :
-            "Click a material to filter the schematic.", width / 2, 68, 0xffb9c8dc);
+            "Click a material to filter the schematic.", width / 2, 92, 0xffb9c8dc);
     }
 }

@@ -45,6 +45,7 @@ public final class SchematicBlockFilter implements ClientModInitializer {
     private static volatile View view = new View(null, null);
     private PlacementScan.Section section;
     private KeyMapping openPanel, quickFilter;
+    private PlacementScan cachedScan;
 
     public static boolean visible(BlockPos pos, Block block) {
         View current = view;
@@ -107,6 +108,16 @@ public final class SchematicBlockFilter implements ClientModInitializer {
         mode = Mode.INVENTORY;
         enabled = true;
         refresh(client);
+    }
+
+    PlacementScan scan(Minecraft client, boolean rescan) {
+        if (rescan || cachedScan == null || !cachedScan.matches(client)) cachedScan = new PlacementScan(client);
+        return cachedScan;
+    }
+
+    String selectedMaterialLabel() {
+        if (!enabled || mode != Mode.CHOSEN || chosen.size() != 1) return "Choose Material";
+        return "Choose Material: " + chosen.iterator().next().getName().getString();
     }
 
     void focusBlock(Minecraft client, Block block) {
@@ -181,6 +192,7 @@ public final class SchematicBlockFilter implements ClientModInitializer {
         if (client.level == null || client.player == null) {
             view = new View(null, null);
             section = null;
+            cachedScan = null;
             lastHeldBlock = null;
             heldBlocks = Set.of();
             return;

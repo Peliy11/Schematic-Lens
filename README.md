@@ -15,7 +15,7 @@ Download the JAR for your exact Minecraft version. Add it to your Fabric profile
 | 1.21.8 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.3.0-mc1.21.8) | 0.23.7 | 0.25.7 |
 | 1.21.9 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.3.0-mc1.21.9) | 0.24.9 | 0.26.8 |
 | 1.21.10 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.3.0-mc1.21.10) | 0.24.9 | 0.26.8 |
-| 1.21.11 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.2.0) | 0.26.16 | 0.27.20 |
+| 1.21.11 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.2.1) | 0.26.16 | 0.27.20 |
 | 26.1 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.3.0-mc26.1) | 0.27.15 | 0.28.13 |
 | 26.1.1 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.3.0-mc26.1.1) | 0.27.15 | 0.28.13 |
 | 26.1.2 | [Release](https://github.com/Peliy11/Schematic-Lens/releases/tag/v1.3.0-mc26.1.2) | 0.27.15 | 0.28.13 |
@@ -26,6 +26,7 @@ Download the JAR for your exact Minecraft version. Add it to your Fabric profile
 ## Controls
 
 - **K** opens the MaLiLib Schematic Lens panel. Select a placement in Litematica to scan it.
+- **Choose Material** opens a searchable list of registered blocks. Click a block to apply the filter. The Materials scan is kept when you close the panel. Use **Rescan** to refresh it.
 - **Materials** shows missing blocks, mismatched block states, loose inventory, and contents of carried shulker boxes. Click a material to isolate it in the preview.
 - **Inventory** highlights schematic blocks whose types are in your main inventory, hotbar, offhand, or carried shulkers. It updates automatically as your inventory changes.
 - **Sections** shows progress by 16×16 chunk column. Click a row to isolate that chunk in the preview.
