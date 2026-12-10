@@ -1,11 +1,14 @@
 package dev.schematicfilter.mixin;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import fi.dy.masa.litematica.render.schematic.block.BlockModelRendererSchematic;
+import fi.dy.masa.litematica.render.schematic.block.FluidModelRendererSchematic;
+import fi.dy.masa.litematica.render.schematic.block.IBlockOutputSchematic;
+import net.minecraft.world.phys.Vec3;
 import dev.schematicfilter.SchematicBlockFilter;
-import fi.dy.masa.litematica.render.schematic.ChunkCacheSchematic;
+import fi.dy.masa.litematica.render.schematic.cache.ChunkCacheSchematic;
 import fi.dy.masa.litematica.render.schematic.ChunkMeshDataSchematic;
 import fi.dy.masa.litematica.render.schematic.ChunkRenderDataSchematic;
-import fi.dy.masa.litematica.render.schematic.ChunkRenderDispatcherBuffers;
+import fi.dy.masa.litematica.render.schematic.ChunkRenderDispatcherBufferPack;
 import fi.dy.masa.litematica.render.schematic.ChunkRendererSchematicVbo;
 import net.minecraft.client.renderer.chunk.VisGraph;
 import net.minecraft.core.BlockPos;
@@ -25,9 +28,9 @@ abstract class ChunkRendererSchematicVboMixin {
     @Inject(method = "renderBlocksAndOverlay", at = @At("HEAD"),
         cancellable = true, require = 1)
     private void schematicFilter$skipHiddenBlock(
-        BlockPos pos, ChunkRenderDataSchematic data, ChunkMeshDataSchematic mesh,
-        ChunkRenderDispatcherBuffers buffers, Set<?> blockLayers, Set<?> renderLayers,
-        PoseStack matrices, VisGraph visibility, CallbackInfo ci
+        BlockModelRendererSchematic blocks, FluidModelRendererSchematic fluids, BlockPos pos,
+        ChunkRenderDataSchematic data, ChunkMeshDataSchematic mesh, ChunkRenderDispatcherBufferPack buffers,
+        IBlockOutputSchematic output, Vec3 camera, VisGraph visibility, CallbackInfo ci
     ) {
         if (SchematicBlockFilter.isFiltering() && !SchematicBlockFilter.visible(pos, schematicWorldView.getBlockState(pos).getBlock())) {
             ci.cancel();
