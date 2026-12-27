@@ -1,6 +1,8 @@
 package dev.schematicfilter;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import dev.lenslook.look.LookFeature;
+import dev.lenslook.restock.RestockFeature;
 import fi.dy.masa.litematica.render.LitematicaRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -70,6 +72,9 @@ public final class SchematicBlockFilter implements ClientModInitializer {
             while (quickFilter.consumeClick()) if (client.player != null && client.screen == null) quickPick(client);
             refresh(client);
         });
+        // Registered after the filter tick, so both see the filter as it is this tick.
+        LookFeature.register(category);
+        RestockFeature.register(category);
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {
             dispatcher.register(literal("schematicfilter")
                 .executes(ctx -> status(ctx.getSource()))

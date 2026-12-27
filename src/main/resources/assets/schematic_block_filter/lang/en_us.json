@@ -1,1 +1,24 @@
-{"key.category.schematic_block_filter.lens":"Schematic Lens","key.schematic_block_filter.panel":"Open Schematic Lens","key.schematic_block_filter.quick":"Quick schematic filter"}
+{
+  "key.category.schematic_block_filter.lens": "Schematic Lens",
+  "key.schematic_block_filter.panel": "Open Schematic Lens",
+  "key.schematic_block_filter.quick": "Quick schematic filter",
+  "key.lens_look.look": "Toggle auto look",
+  "key.lens_look.restock": "Toggle auto restock",
+  "message.lens_look.on": "Auto look: on",
+  "message.lens_look.off": "Auto look: off",
+  "message.lens_look.none": "Auto look: no highlighted block nearby",
+  "message.lens_look.restock.on": "Auto restock: on",
+  "message.lens_look.restock.off": "Auto restock: off",
+  "message.lens_look.restock.no_shulkers": "Auto restock off: no shulkers in your inventory",
+  "message.lens_look.restock.no_schematic": "Auto restock off: no schematic loaded in Litematica",
+  "message.lens_look.restock.not_needed": "Auto restock off: no shulker holds a block still missing nearby",
+  "message.lens_look.restock.inventory_full": "Auto restock off: inventory full",
+  "message.lens_look.restock.no_room": "Auto restock off: needs 2 blocks of air above your head",
+  "message.lens_look.restock.cannot_place": "Auto restock off: could not place the shulker",
+  "message.lens_look.restock.did_not_open": "Auto restock off: the shulker at %s did not open",
+  "message.lens_look.restock.did_not_break": "Auto restock off: the shulker at %s did not break",
+  "message.lens_look.restock.not_picked_up": "Auto restock off: pick up your shulker near %s",
+  "message.lens_look.restock.nothing_taken": "Auto restock off: no blocks came out of the shulker",
+  "message.lens_look.restock.cursor_freed": "Put back a stuck stack: %s %s",
+  "message.lens_look.restock.cursor_stuck": "Stack stuck on your cursor, no free slot: %s %s"
+}

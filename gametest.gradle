@@ -1,0 +1,46 @@
+// In-game test: "gradlew runClientGametest" starts a separate, muted test client, runs src/gametest in a
+// fresh singleplayer world and closes again. The first run downloads Minecraft's game assets.
+
+def gametestRunDir = 'build/gametest-run'
+
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+loom {
+    // The mod and its test are two mods for Fabric Loader, each made of its own classes and resources.
+    mods {
+        register('schematic_block_filter') { sourceSet sourceSets.main }
+        register('schematic_lens_gametest') { sourceSet sourceSets.gametest }
+    }
+    runs {
+        register('clientGametest') {
+            client()
+            name = 'Client Gametest (Schematic Lens)'
+            source sourceSets.gametest
+            runDir gametestRunDir
+            ideConfigGenerated false
+            vmArg '-Xmx1G'
+            // Runs this project's 'fabric-client-gametest' entrypoint, then closes the client.
+            property 'fabric.client.gametest', 'true'
+            property 'fabric.client.gametest.modid', 'schematic_lens_gametest'
+        }
+    }
+}
+
+def prepareGametestRunDir = tasks.register('prepareGametestRunDir') {
+    description = 'Turns the sound off in the test client.'
+    def options = file("$gametestRunDir/options.txt")
+    outputs.upToDateWhen { false } // the game rewrites its options every run
+    doLast {
+        options.parentFile.mkdirs()
+        options.text = 'soundCategory_master:0.0\n'
+    }
+}
+
+tasks.matching { it.name == 'runClientGametest' }.configureEach {
+    dependsOn prepareGametestRunDir
+}
